@@ -1,0 +1,9 @@
+google-genai
+datasets
+transformers
+accelerate
+torch
+scikit-learn
+numpy
+scipy
+pandas
