@@ -1,0 +1,26 @@
+{
+ "Word TF-IDF + LR (raw)": {
+  "binary_macro_f1": 0.733,
+  "six_macro_f1": 0.428,
+  "six_weighted_f1": 0.619,
+  "target_macro_f1": 0.474
+ },
+ "Char TF-IDF + LR (raw)": {
+  "binary_macro_f1": 0.768,
+  "six_macro_f1": 0.445,
+  "six_weighted_f1": 0.661,
+  "target_macro_f1": 0.484
+ },
+ "Char TF-IDF + LR (norm.)": {
+  "binary_macro_f1": 0.775,
+  "six_macro_f1": 0.454,
+  "six_weighted_f1": 0.668,
+  "target_macro_f1": 0.493
+ },
+ "Char+word TF-IDF + SVM (norm.)": {
+  "binary_macro_f1": 0.767,
+  "six_macro_f1": 0.441,
+  "six_weighted_f1": 0.692,
+  "target_macro_f1": 0.398
+ }
+}
