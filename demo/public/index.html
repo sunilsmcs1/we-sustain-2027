@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WE-SUSTAIN 2027 · Research Demos · KLE CET Chikodi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d1730; --muted:#5d5873; --line:#e6e1ef; --bg:#faf8fc; --card:#fff;
+    --plum:#5b2a86; --plum-2:#7a3fb0; --teal:#0f766e; --amber:#b45309; --red:#b42318; --green:#067647;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,"Noto Sans Kannada","Noto Sans Devanagari",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  header{background:linear-gradient(120deg,#3b1a5c 0%,#5b2a86 55%,#7a3fb0 100%);color:#fff;padding:28px 20px 70px}
+  .wrap{max-width:980px;margin:0 auto}
+  .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+  h1{font-size:clamp(24px,3.4vw,34px);margin:6px 0 8px;line-height:1.2}
+  header p{margin:0;max-width:720px;opacity:.92}
+  main{margin-top:-46px;padding:0 16px 40px}
+  .tabs{display:flex;gap:8px;margin-bottom:-1px;position:relative;z-index:1}
+  .tab{border:1px solid var(--line);border-bottom:none;background:#efeaf6;color:var(--muted);padding:12px 18px;border-radius:12px 12px 0 0;font-weight:600;cursor:pointer;font:inherit;font-weight:600}
+  .tab[aria-selected="true"]{background:var(--card);color:var(--plum)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:0 var(--radius) var(--radius) var(--radius);padding:24px;box-shadow:0 10px 30px rgba(59,26,92,.06)}
+  .panel[hidden]{display:none}
+  .paper{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .paper b{color:var(--ink)}
+  label{font-weight:600;display:block;margin-bottom:6px}
+  textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;resize:vertical;background:#fdfcff}
+  textarea:focus{outline:2px solid var(--plum-2);border-color:transparent}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  button.go{background:var(--plum);color:#fff;border:none;padding:11px 20px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+  button.go:disabled{opacity:.55;cursor:wait}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+  .chip:hover{border-color:var(--plum-2)}
+  .note{font-size:13px;color:var(--muted)}
+  .result{margin-top:20px;display:none}
+  .result.show{display:block}
+  .answer{border-left:4px solid var(--plum);background:#f8f4fc;padding:14px 16px;border-radius:0 10px 10px 0;white-space:pre-wrap}
+  .cite{display:inline-block;background:#ede4f7;color:var(--plum);border-radius:6px;padding:0 6px;font-weight:600;font-size:.92em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .card h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .sec{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:14px}
+  .sec:first-of-type{border-top:none}
+  .sec a{color:var(--teal);text-decoration:none}
+  .badge{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap}
+  .ok{background:#e7f6ee;color:var(--green)} .warn{background:#fef3e2;color:var(--amber)} .bad{background:#fde8e7;color:var(--red)} .neutral{background:#f1eef6;color:var(--muted)}
+  .verdict{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;margin-bottom:6px}
+  .dot{width:14px;height:14px;border-radius:50%}
+  ol.pipe{counter-reset:s;list-style:none;padding:0;margin:14px 0 0}
+  ol.pipe li{position:relative;padding:10px 12px 10px 46px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+  ol.pipe li::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--plum);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  ol.pipe b{display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .err{color:var(--red);font-weight:600;margin-top:12px}
+  .help{margin-top:18px;padding:12px 14px;border-radius:10px;background:#eef8f6;border:1px solid #cfe9e4;font-size:14px}
+  .pw{display:none;margin-bottom:14px}
+  .pw input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+  footer{max-width:980px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:var(--muted)}
+  .spinner{display:inline-block;width:16px;height:16px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:6px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">WE-SUSTAIN 2027 · NIT Warangal · Research demo</div>
+    <h1>AI for women’s online safety in Indian languages</h1>
+    <p>Live demonstrations of two papers from KLE College of Engineering and Technology, Chikodi. Answers are generated live by Gemini 3.5 Flash-Lite through a server-side API. Nothing you type is stored.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="pw" id="pwbox"><label for="pw">Demo password</label><input id="pw" type="password" autocomplete="off"></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p-legal" id="t-legal">⚖️ Legal Assistant</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-abuse" id="t-abuse">🛡️ Abuse Checker</button>
+    </div>
+
+    <!-- Paper 23 -->
+    <section class="panel" id="p-legal" role="tabpanel">
+      <p class="paper"><b>Paper 23</b> · A Citation-Grounded Multilingual RAG Assistant for Women Victims of Cybercrime under India’s IT Act and Bharatiya Nyaya Sanhita</p>
+      <label for="q">Ask a question in English, ಕನ್ನಡ or हिन्दी</label>
+      <textarea id="q" placeholder="e.g. Someone made a fake Instagram profile with my photos. What law applies?"></textarea>
+      <div class="row">
+        <button class="go" id="askBtn">Ask</button>
+        <span class="note">Try:</span>
+        <button class="chip" data-q="Someone made a fake Instagram profile with my photos and is messaging my friends. What law applies?">Fake profile</button>
+        <button class="chip" data-q="ಒಬ್ಬ ವ್ಯಕ್ತಿ ನನ್ನ ಖಾಸಗಿ ಫೋಟೋಗಳನ್ನು ಹಂಚುವುದಾಗಿ ಬೆದರಿಸಿ ಹಣ ಕೇಳುತ್ತಿದ್ದಾನೆ. ನಾನು ಏನು ಮಾಡಬೇಕು?">ಬೆದರಿಕೆ (Kannada)</button>
+        <button class="chip" data-q="कोई मुझे लगातार ऑनलाइन मैसेज करके परेशान कर रहा है और मेरी लोकेशन ट्रैक कर रहा है। कौन सा कानून लागू होता है?">पीछा करना (Hindi)</button>
+        <button class="chip" data-q="Can I file a complaint under Section 66A of the IT Act for offensive messages?">Section 66A?</button>
+      </div>
+      <div class="result" id="legalOut"></div>
+      <div class="help">Need help now? Call <b>1930</b> (National Cyber Crime Helpline) or report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>. In an emergency call <b>112</b>. Women helpline: <b>181</b>. This tool gives legal <i>information</i>, not legal advice.</div>
+    </section>
+
+    <!-- Paper 21 -->
+    <section class="panel" id="p-abuse" role="tabpanel" hidden>
+      <p class="paper"><b>Paper 21</b> · A Multi-Agent LLM Framework for Detecting Gendered Online Abuse in Kannada–English Code-Mixed Social Media</p>
+      <label for="c">Paste a Kannada–English comment (Kannada script or romanised)</label>
+      <textarea id="c" placeholder="e.g. Super movie sir, nimma acting tumba chennagide"></textarea>
+      <div class="row">
+        <button class="go" id="chkBtn">Check comment</button>
+        <span class="note">Try:</span>
+        <button class="chip" data-c="Super movie sir, nimma acting tumba chennagide 👏">Positive</button>
+        <button class="chip" data-c="Hengasru yaavaglu heege, avrige buddhi illa">Group-aimed</button>
+        <button class="chip" data-c="What a boring trailer, waste of time">English only</button>
+      </div>
+      <div class="result" id="abuseOut"></div>
+      <p class="note" style="margin-top:16px">Pipeline: language check on the original text → normalisation agent → cultural-context agent → classifier (3 votes) → verifier. The language check runs first, as recommended by the error analysis in the paper. Labels follow the DravidianCodeMix scheme; the model is a research prototype and can be wrong.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Suneel C. Shinde, Shrihari Joshi, Aishwarya Vantamutte, Shweta Sankpal, Anand Mirje · KLE College of Engineering and Technology, Chikodi · Research prototype for WE-SUSTAIN 2027. Do not enter personal details.
+</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let needPw = false;
+
+function tab(which){
+  for (const t of ["legal","abuse"]) {
+    $("#t-"+t).setAttribute("aria-selected", t===which);
+    $("#p-"+t).hidden = t!==which;
+  }
+}
+$("#t-legal").onclick = () => tab("legal");
+$("#t-abuse").onclick = () => tab("abuse");
+document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { $("#q").value = b.dataset.q; ask(); });
+document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { $("#c").value = b.dataset.c; check(); });
+
+async function call(path, payload, btn, label){
+  btn.disabled = true; const old = btn.textContent; btn.innerHTML = '<span class="spinner"></span>' + label;
+  try {
+    const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, password: $("#pw").value }) });
+    const d = await r.json().catch(() => ({ error: "Server error" }));
+    if (r.status === 401) { needPw = true; $("#pwbox").style.display = "block"; }
+    return d;
+  } catch (e) { return { error: "Network error: " + e.message }; }
+  finally { btn.disabled = false; btn.textContent = old; }
+}
+
+async function ask(){
+  const q = $("#q").value.trim(); if (!q) return;
+  const out = $("#legalOut"); out.className = "result";
+  const d = await call("/api/legal", { question: q }, $("#askBtn"), "Searching the law…");
+  out.className = "result show";
+  if (d.error) { out.innerHTML = `<div class="err">${esc(d.error)}</div>`; return; }
+  const ans = esc(d.answer).replace(/\[([A-Za-z]+-\d+[A-Z]?)\]/g, '<span class="cite">$1</span>');
+  const secs = (d.sections || []).map(s => {
+    const st = /struck/i.test(s.status) ? "bad" : "ok";
+    return `<div class="sec"><div><a href="${esc(s.source_url)}" target="_blank" rel="noopener"><b>${esc(s.id)}</b></a> · ${esc(s.title)}${s.cited ? ' <span class="badge neutral">cited</span>' : ''}</div><span class="badge ${st}">${esc(s.status)}</span></div>`;
+  }).join("") || '<div class="note">No sections retrieved.</div>';
+  const st = d.steps || {}, v = st.verifier || {};
+  out.innerHTML = `
+    <div class="answer">${ans}</div>
+    <div class="grid">
+      <div class="card"><h4>Retrieved sections (top 5)</h4>${secs}</div>
+      <div class="card"><h4>How the answer was made</h4>
+        <ol class="pipe" style="margin-top:4px">
+          <li><b>Normaliser</b>Search query: “${esc(st.normaliser?.query)}” · language: ${esc(st.normaliser?.language)}</li>
+          <li><b>Hybrid retrieval</b>BM25 + Gemini embeddings, fused by reciprocal rank</li>
+          <li><b>Answer agent</b>May cite only the retrieved sections</li>
+          <li><b>Verifier</b>${v.claims ? `${v.claims} claims checked, ${(v.removed||[]).length} removed as unsupported` : "Skipped"}</li>
+        </ol>
+        <div class="note" style="margin-top:6px">${esc(d.model)} · ${(d.ms/1000).toFixed(1)} s</div>
+      </div>
+    </div>`;
+}
+
+async function check(){
+  const c = $("#c").value.trim(); if (!c) return;
+  const out = $("#abuseOut"); out.className = "result";
+  const d = await call("/api/abuse", { comment: c }, $("#chkBtn"), "Agents working…");
+  out.className = "result show";
+  if (d.error) { out.innerHTML = `<div class="err">${esc(d.error)}</div>`; return; }
+  const col = d.label === "not-Kannada" ? "var(--muted)" : d.offensive ? "var(--red)" : "var(--green)";
+  const s = d.steps || {};
+  const steps = s.normaliser ? `
+    <ol class="pipe">
+      <li><b>Language check</b>Kannada or code-mixed Kannada – continue</li>
+      <li><b>Normalisation agent</b>${esc(s.normaliser.normalised)}<br><span class="note">Gloss: ${esc(s.normaliser.english_gloss)}</span></li>
+      <li><b>Cultural-context agent</b>${esc(s.cultural_context)}</li>
+      <li><b>Classifier (3 votes)</b>${(s.classifier_votes||[]).map(esc).join(" · ")}${(s.evidence||[]).length ? `<br><span class="note">Evidence words: ${s.evidence.map(esc).join(", ")}</span>` : ""}</li>
+      <li><b>Verifier</b>${s.verifier.agree ? "Agreed with the label" : "Raised a critique" + (s.verifier.revised ? " – label revised" : " – label kept")}. <span class="note">${esc(s.verifier.critique)}</span></li>
+    </ol>` : `<ol class="pipe"><li><b>Language check</b>${esc(s.language_check)}</li></ol>`;
+  out.innerHTML = `
+    <div class="verdict"><span class="dot" style="background:${col}"></span>${esc(d.label_text)}</div>
+    ${d.confidence !== undefined ? `<div class="note">Vote agreement: ${Math.round(d.confidence*100)}% · ${esc(d.model)} · ${(d.ms/1000).toFixed(1)} s</div>` : ""}
+    ${steps}`;
+}
+$("#askBtn").onclick = ask;
+$("#chkBtn").onclick = check;
+</script>
+</body>
+</html>
